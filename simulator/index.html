@@ -18,6 +18,8 @@
   .choice { display: inline-flex; align-items: center; gap: .4rem; padding-inline: .65rem;
     border-radius: .5rem; border: 1px solid #839bab; background: #212d3a;
     min-block-size: 3rem; cursor: pointer; }
+  fieldset:disabled .choice { cursor: not-allowed; }
+  fieldset:disabled #keys { display: none; }
   .choice input { margin: 0; }
   .choice input:focus-visible { outline: 3px solid #ffe08f; outline-offset: 3px; }
   kbd { font-size: .8em; }
@@ -32,7 +34,7 @@
     </svg>
   </div>
   <p id="status" role="status">Expression: Neutral</p>
-  <fieldset aria-describedby="keys">
+  <fieldset id="expression-controls" aria-describedby="keys" disabled>
     <legend>Choose an expression</legend>
     <div class="controls">
       <label class="choice"><input type="radio" id="neutral" name="expression" value="neutral" checked>Neutral</label>
@@ -42,7 +44,7 @@
     </div>
     <p id="keys">Press <kbd>Tab</kbd> to reach the group, then use the arrow keys to change the expression.</p>
   </fieldset>
-  <noscript><p>Enable JavaScript to switch expressions. The simulator still works offline.</p></noscript>
+  <noscript><p>JavaScript is disabled, so the neutral face is shown. Enable JavaScript to switch expressions. No internet connection is needed.</p></noscript>
 </main>
 <script>
   'use strict';
@@ -60,9 +62,12 @@
     status.textContent = 'Expression: ' + control.labels[0].textContent;
   }
   controls.forEach(control => control.addEventListener('change', () => renderExpression(control)));
-  window.addEventListener('pageshow', () => {
+  function renderSelectedExpression() {
     const selected = document.querySelector('input[name="expression"]:checked');
     if (selected) renderExpression(selected);
-  });
+  }
+  renderSelectedExpression();
+  window.addEventListener('pageshow', renderSelectedExpression);
+  document.querySelector('#expression-controls').disabled = false;
 </script>
 </html>
