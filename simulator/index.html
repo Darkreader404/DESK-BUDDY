@@ -22,6 +22,14 @@
   fieldset:disabled #keys { display: none; }
   .choice input { margin: 0; }
   .choice input:focus-visible { outline: 3px solid #ffe08f; outline-offset: 3px; }
+  /* Keep the native radio and its focus ring as a fallback for older browsers. */
+  @supports selector(.choice:has(input:focus-visible)) {
+    fieldset:not(:disabled) .choice:has(input:checked) {
+      border-color: #8de2da; background: #193a3c; font-weight: 600;
+    }
+    .choice:has(input:focus-visible) { outline: 3px solid #ffe08f; outline-offset: 2px; }
+    .choice input:focus-visible { outline: none; }
+  }
   kbd { font-size: .8em; }
 </style>
 <main>
