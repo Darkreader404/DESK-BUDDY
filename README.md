@@ -10,3 +10,7 @@ the arrow keys to switch expressions. The current expression is also shown as te
 
 This is a display prototype only. It does not access the camera or microphone, send network requests,
 or control hardware.
+
+The simulator's content security policy blocks external scripts, styles, assets and connections.
+If you edit the inline script or stylesheet, update its SHA-256 hash in the policy; the browser's
+DevTools console shows the expected hash when an edited block is blocked.
