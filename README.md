@@ -14,3 +14,6 @@ or control hardware.
 The simulator's content security policy blocks external scripts, styles, assets and connections.
 If you edit the inline script or stylesheet, update its SHA-256 hash in the policy; the browser's
 DevTools console shows the expected hash when an edited block is blocked.
+
+If the expression controls are unavailable, the preview remains neutral and shows a recovery message.
+Enable JavaScript and reload; if the file was edited, verify the inline script hash as described above.

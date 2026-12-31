@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- The preview is self-contained: only the exact inline script and stylesheet may run. -->
 <meta http-equiv="Content-Security-Policy"
-  content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'sha256-jIuXtBFqQjIl6npbIi8kPEL35OBf8omxOkHAR9G2XmA='; style-src 'sha256-oez1LAOkByL+b7CLGYMKOoWKYsXhOqIoe0Ky1monY34='; object-src 'none'; base-uri 'none'; form-action 'none'">
+  content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'sha256-pxCjjOkR5mrcY08okwtjY7k6FLySbRUksoFjmOZyyDE='; style-src 'sha256-oez1LAOkByL+b7CLGYMKOoWKYsXhOqIoe0Ky1monY34='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>Desk Buddy · Expression Simulator</title>
@@ -59,7 +59,7 @@
     </div>
     <p id="keys">Press <kbd>Tab</kbd> to reach the group, then use the arrow keys to change the expression.</p>
   </fieldset>
-  <noscript><p>JavaScript is disabled, so the neutral face is shown. Enable JavaScript to switch expressions. No internet connection is needed.</p></noscript>
+  <p id="script-unavailable">Expression controls are unavailable, so the neutral face is shown. Enable JavaScript and reload. If this file has been edited, check the script hash as described in the README. No internet connection is needed.</p>
 </main>
 <script>
   'use strict';
@@ -84,5 +84,6 @@
   renderSelectedExpression();
   window.addEventListener('pageshow', renderSelectedExpression);
   document.querySelector('#expression-controls').disabled = false;
+  document.querySelector('#script-unavailable').hidden = true;
 </script>
 </html>
