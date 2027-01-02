@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <!-- The preview is self-contained: only the exact inline script and stylesheet may run. -->
 <meta http-equiv="Content-Security-Policy"
-  content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'sha256-pxCjjOkR5mrcY08okwtjY7k6FLySbRUksoFjmOZyyDE='; style-src 'sha256-oez1LAOkByL+b7CLGYMKOoWKYsXhOqIoe0Ky1monY34='; object-src 'none'; base-uri 'none'; form-action 'none'">
+  content="default-src 'none'; connect-src 'none'; img-src 'none'; script-src 'sha256-SBap42jO7L3cWcy1RUNSsC30b121IpLY+4FNAheRfXQ='; style-src 'sha256-wmth+b2pyEd2DPqi1cCIuFKMOCyLCzuzLqivS5qRMrU='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="text-scale" content="scale">
 <title>Desk Buddy · Expression Simulator</title>
@@ -26,7 +26,6 @@
     border-radius: .5rem; border: 1px solid #839bab; background: #212d3a;
     min-block-size: 3rem; cursor: pointer; }
   fieldset:disabled .choice { cursor: not-allowed; }
-  fieldset:disabled #keys { display: none; }
   .choice input { margin: 0; }
   .choice input:focus-visible { outline: 3px solid #ffe08f; outline-offset: 3px; }
   /* Keep the native radio and its focus ring as a fallback for older browsers. */
@@ -49,7 +48,7 @@
     </svg>
   </div>
   <p id="status" role="status">Expression: Neutral</p>
-  <fieldset id="expression-controls" aria-describedby="keys" disabled>
+  <fieldset id="expression-controls" aria-describedby="script-unavailable" disabled>
     <legend>Choose an expression</legend>
     <div class="controls">
       <label class="choice"><input type="radio" id="neutral" name="expression" value="neutral" checked>Neutral</label>
@@ -57,7 +56,7 @@
       <label class="choice"><input type="radio" id="curious" name="expression" value="curious">Curious</label>
       <label class="choice"><input type="radio" id="sleepy" name="expression" value="sleepy">Sleepy</label>
     </div>
-    <p id="keys">Press <kbd>Tab</kbd> to reach the group, then use the arrow keys to change the expression.</p>
+    <p id="keys" hidden>Press <kbd>Tab</kbd> to reach the group, then use the arrow keys to change the expression.</p>
   </fieldset>
   <p id="script-unavailable">Expression controls are unavailable, so the neutral face is shown. Enable JavaScript and reload. If this file has been edited, check the script hash as described in the README. No internet connection is needed.</p>
 </main>
@@ -83,7 +82,10 @@
   }
   renderSelectedExpression();
   window.addEventListener('pageshow', renderSelectedExpression);
-  document.querySelector('#expression-controls').disabled = false;
+  const fieldset = document.querySelector('#expression-controls');
+  document.querySelector('#keys').hidden = false;
+  fieldset.setAttribute('aria-describedby', 'keys');
+  fieldset.disabled = false;
   document.querySelector('#script-unavailable').hidden = true;
 </script>
 </html>
